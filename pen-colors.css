@@ -1,0 +1,73 @@
+/*
+ * Slides marks everything the pen touches with one of 4 built-in colors: the ink
+ * and pen cursor (SVG attributes), the menu swatches, and the toolbar indicator
+ * (inline styles). Each rule maps a built-in color to the user's replacement.
+ * content.js sets the --custom-pen-color-* variables.
+ *
+ * Ink rules must stay scoped to .punch-slide-markup-surface. Slide content can
+ * use the same colors and must not change.
+ */
+
+.punch-slide-markup-surface [stroke="#FE5252" i] {
+  stroke: var(--custom-pen-color-1, #fe5252) !important;
+}
+.punch-slide-markup-surface [fill="#FE5252" i] {
+  fill: var(--custom-pen-color-1, #fe5252) !important;
+}
+.punch-viewer-pen-color-palette .goog-palette-colorswatch[style*="rgb(254, 82, 82)"] {
+  background-color: var(--custom-pen-color-1, #fe5252) !important;
+}
+.punch-viewer-navbar-pen-menu-button .goog-color-menu-button-indicator[style*="rgb(254, 82, 82)"] {
+  border-bottom-color: var(--custom-pen-color-1, #fe5252) !important;
+}
+
+.punch-slide-markup-surface [stroke="#000000" i] {
+  stroke: var(--custom-pen-color-2, #000000) !important;
+}
+.punch-slide-markup-surface [fill="#000000" i] {
+  fill: var(--custom-pen-color-2, #000000) !important;
+}
+.punch-viewer-pen-color-palette .goog-palette-colorswatch[style*="rgb(0, 0, 0)"] {
+  background-color: var(--custom-pen-color-2, #000000) !important;
+}
+.punch-viewer-navbar-pen-menu-button .goog-color-menu-button-indicator[style*="rgb(0, 0, 0)"] {
+  border-bottom-color: var(--custom-pen-color-2, #000000) !important;
+}
+
+.punch-slide-markup-surface [stroke="#4285F4" i] {
+  stroke: var(--custom-pen-color-3, #4285f4) !important;
+}
+.punch-slide-markup-surface [fill="#4285F4" i] {
+  fill: var(--custom-pen-color-3, #4285f4) !important;
+}
+.punch-viewer-pen-color-palette .goog-palette-colorswatch[style*="rgb(66, 133, 244)"] {
+  background-color: var(--custom-pen-color-3, #4285f4) !important;
+}
+.punch-viewer-navbar-pen-menu-button .goog-color-menu-button-indicator[style*="rgb(66, 133, 244)"] {
+  border-bottom-color: var(--custom-pen-color-3, #4285f4) !important;
+}
+
+.punch-slide-markup-surface [stroke="#0E9C50" i] {
+  stroke: var(--custom-pen-color-4, #0e9c50) !important;
+}
+.punch-slide-markup-surface [fill="#0E9C50" i] {
+  fill: var(--custom-pen-color-4, #0e9c50) !important;
+}
+.punch-viewer-pen-color-palette .goog-palette-colorswatch[style*="rgb(14, 156, 80)"] {
+  background-color: var(--custom-pen-color-4, #0e9c50) !important;
+}
+.punch-viewer-navbar-pen-menu-button .goog-color-menu-button-indicator[style*="rgb(14, 156, 80)"] {
+  border-bottom-color: var(--custom-pen-color-4, #0e9c50) !important;
+}
+
+/* Slides' white check mark and white menu would hide pale colors. */
+.punch-viewer-pen-color-palette .goog-palette-colorswatch {
+  border-color: rgb(0 0 0 / 45%) !important;
+}
+.punch-viewer-pen-color-palette .goog-palette-cell-selected .goog-palette-colorswatch {
+  outline: 2px solid #0b57d0 !important;
+  outline-offset: 1px;
+}
+.punch-viewer-navbar-pen-menu-button .goog-color-menu-button-indicator {
+  box-shadow: 0 1px 0 rgb(0 0 0 / 45%);
+}

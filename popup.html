@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pen colors</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Pen colors</h1>
+  <p>Changes save automatically.<br>The pen starts on color 1.</p>
+
+  <fieldset id="pens" disabled>
+    <label><input type="color" id="color1" value="#fe5252" aria-label="Color 1">1</label>
+    <label><input type="color" id="color2" value="#000000" aria-label="Color 2">2</label>
+    <label><input type="color" id="color3" value="#4285f4" aria-label="Color 3">3</label>
+    <label><input type="color" id="color4" value="#0e9c50" aria-label="Color 4">4</label>
+  </fieldset>
+
+  <footer>
+    <span id="status" role="status"></span>
+    <button id="reset" type="button" disabled>Use Slides colors</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

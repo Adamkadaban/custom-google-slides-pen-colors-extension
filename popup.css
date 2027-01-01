@@ -1,0 +1,112 @@
+:root {
+  color-scheme: light dark;
+  --text: light-dark(#1f1f1f, #e3e3e3);
+  --muted: light-dark(#5f6368, #a8abb0);
+  --ring: light-dark(rgb(0 0 0 / 45%), rgb(255 255 255 / 35%));
+  --accent: light-dark(#0b57d0, #a8c7fa);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 264px;
+  margin: 0;
+  padding: 16px;
+  background: light-dark(#fff, #1f1f1f);
+  color: var(--text);
+  font: 13px/1.45 system-ui, sans-serif;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+}
+
+fieldset {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Disabled until the saved colors load, so the defaults never flash. */
+fieldset:disabled {
+  visibility: hidden;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+input {
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--ring);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input::-webkit-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+
+input:hover {
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+}
+
+#status {
+  color: var(--muted);
+}
+
+button {
+  margin-left: auto;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button:disabled {
+  visibility: hidden;
+}
+
+button:hover {
+  text-decoration: underline;
+}

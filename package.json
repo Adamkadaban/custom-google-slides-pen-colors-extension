@@ -1,0 +1,18 @@
+{
+  "name": "custom-google-slides-pen-colors-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension to customize the 4 pen colors in Google Slides presentation mode",
+  "scripts": {
+    "test": "node --test",
+    "package": "rm -f extension.zip && zip -X extension.zip manifest.json content.js pen-colors.css popup.html popup.css popup.js icons/*.png"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Adamkadaban/custom-google-slides-pen-colors-extension.git"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "playwright": "^1.57.0"
+  }
+}
