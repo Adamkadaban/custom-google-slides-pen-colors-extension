@@ -37,6 +37,10 @@ SLIDES_URL="https://docs.google.com/presentation/d/<ID>/edit" npm test
 
 `npm run package` builds `extension.zip` for the Chrome Web Store. See [AGENTS.md](AGENTS.md) for implementation details.
 
+## Privacy
+
+No data is collected. See the [privacy policy](PRIVACY.md).
+
 ## License
 
 [MIT](LICENSE). Google Slides is a trademark of Google LLC. Use of this trademark is subject to Google Permissions.
