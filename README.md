@@ -6,7 +6,7 @@
 
 Chrome extension for customizing the 4 pen colors in Google Slides presentation mode.
 
-<img src="store/screenshot.png" width="720" alt="Google Slides presentation with custom pen colors and the extension popup">
+<img src="docs/screenshot.png" width="720" alt="Google Slides presentation with custom pen colors and the extension popup">
 
 </div>
 
