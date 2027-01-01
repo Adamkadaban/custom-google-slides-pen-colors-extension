@@ -68,7 +68,14 @@ async function viewerReady(frame) {
   return frame;
 }
 
+async function openEditor() {
+  await page.goto(`${deck}/edit`);
+  // Google sends visitors to a read-only page when the deck gets heavy traffic.
+  assert.match(page.url(), /\/edit/, 'Google is throttling this deck. Wait a few minutes and retry.');
+}
+
 async function presentFromEditor() {
+  await page.locator('#punch-start-presentation-left[aria-disabled="false"]').waitFor();
   await page.keyboard.press('Control+F5');
   const frame = page.frameLocator('.punch-present-iframe');
   await frame.locator('.punch-viewer-svgpage-svgcontainer svg').first().waitFor();
@@ -86,6 +93,7 @@ async function enablePen(frame) {
   await showToolbar(frame);
   await frame.locator('.punch-viewer-navbar-more').click();
   await frame.locator('.goog-menuitem', { hasText: 'Turn on the pen' }).click();
+  await frame.locator('.punch-viewer-navbar-pen-menu-button').waitFor();
 }
 
 async function openPenMenu(frame) {
@@ -173,8 +181,7 @@ test('changes apply while presenting, and reset restores the Slides colors', asy
 
 test('colors survive leaving and re-entering presentation mode from the editor', async () => {
   await saveColors(CUSTOM);
-  await page.goto(`${deck}/edit`);
-  await page.locator('.punch-filmstrip-thumbnail').first().waitFor();
+  await openEditor();
 
   for (let round = 0; round < 2; round++) {
     const frame = await presentFromEditor();
