@@ -11,7 +11,7 @@
     "type": "git",
     "url": "git+https://github.com/Adamkadaban/custom-google-slides-pen-colors-extension.git"
   },
-  "license": "ISC",
+  "license": "MIT",
   "devDependencies": {
     "playwright": "^1.57.0"
   }

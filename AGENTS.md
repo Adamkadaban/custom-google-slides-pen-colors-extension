@@ -11,7 +11,7 @@ A Chrome extension (Manifest V3) that lets users customize the 4 pen annotation 
 5. Slide content and the laser pointer never change color.
 
 ## Design
-Slides tags ink with one of 4 built-in colors. `pen-colors.css` maps each one to `--custom-pen-color-1` through `4`, and `content.js` sets those variables from storage. There is no page script and no patching of Slides internals. Prefer keeping it that way: matching on the built-in color means selection, defaults and the indicator all stay correct without tracking any state.
+Slides tags ink with one of 4 built-in colors. `pen-colors.css` maps each one to `--custom-pen-color-1` through `4`, and `content.js` sets those variables from storage. It also relabels the menu swatches "Color 1" through "Color 4" while custom colors are set. There is no page script and no patching of Slides internals. Prefer keeping it that way: matching on the built-in color means selection, defaults and the indicator all stay correct without tracking any state.
 
 | Target | Selector | Built-in color appears in |
 |--------|----------|---------------------------|

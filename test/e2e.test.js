@@ -138,6 +138,21 @@ test('every swatch draws its own color and updates the toolbar indicator', async
   assert.deepEqual(await swatches(frame), CUSTOM_RGB);
 });
 
+test('swatches are named after the popup colors, and reset restores the Slides names', async () => {
+  const names = (frame) => frame.locator('.punch-viewer-pen-color-palette .goog-palette-cell')
+    .evaluateAll((cells) => cells.map((cell) => [cell.ariaLabel, cell.firstElementChild.title]));
+  const twice = (list) => list.map((name) => [name, name]);
+
+  await saveColors(CUSTOM);
+  const frame = await openViewer();
+  await enablePen(frame);
+  await openPenMenu(frame);
+  assert.deepEqual(await names(frame), twice(['Color 1', 'Color 2', 'Color 3', 'Color 4']));
+
+  await withPopup((popup) => popup.click('#reset'));
+  assert.deepEqual(await names(frame), twice(['Red', 'Black', 'Blue', 'Green']));
+});
+
 test('changes apply while presenting, and reset restores the Slides colors', async () => {
   const frame = await openViewer();
   await enablePen(frame);

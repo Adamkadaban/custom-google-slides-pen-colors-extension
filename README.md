@@ -23,8 +23,6 @@ Google Slides only offers 4 fixed pen colors (red, black, blue, green) when anno
 The pen starts on color 1. Changes also apply while you are presenting, including to
 ink already on the slide. **Use Slides colors** brings back the originals.
 
-Slides still calls the swatches Red, Black, Blue and Green in tooltips and to screen readers.
-
 ## How It Works
 
 Google Slides marks ink, the pen cursor, the menu swatches and the toolbar
@@ -34,7 +32,8 @@ alone and changes how each built-in color is displayed:
 - `pen-colors.css` maps each built-in color to a CSS variable. The ink rules only
   match the drawing layer, so slide content using the same colors is not affected.
 - `content.js` sets those variables from `chrome.storage.sync`, so colors persist
-  and sync across your devices.
+  and sync across your devices. It also renames the swatches in tooltips and for
+  screen readers, from Red, Black, Blue and Green to Color 1 through Color 4.
 
 The only permission is `storage`. No data is collected or sent to the developer.
 
@@ -57,9 +56,13 @@ Chrome Web Store.
 | `manifest.json` | Extension manifest (MV3) |
 | `popup.html/css/js` | Color picker popup UI |
 | `pen-colors.css` | Maps the built-in pen colors to custom ones |
-| `content.js` | Passes saved colors to the stylesheet |
+| `content.js` | Passes saved colors to the stylesheet and renames the swatches |
 | `test/e2e.test.js` | Playwright tests against live Google Slides |
 | `store/` | Chrome Web Store images |
+
+## License
+
+[MIT](LICENSE)
 
 Google Slides is a trademark of Google LLC. Use of this trademark is subject to
 Google Permissions.
